@@ -104,8 +104,18 @@ CI produces two artifacts from each green Windows build:
 | --- | --- |
 | **`lyricglass.exe`** (portable) | Unzip or copy anywhere; run directly. No installer. |
 | **`LyricGlass_*_x64-setup.exe`** (NSIS) | Installs under `%LOCALAPPDATA%\LyricGlass` with Start Menu shortcut and uninstaller. |
+| **`.msix` / `.msixbundle`** | Microsoft Store package (unsigned in CI until Partner Center upload; see below). |
 
-Pick one: portable for quick trials; NSIS if you want a standard install path and uninstall entry.
+Pick one: portable for quick trials; NSIS if you want a standard install path and uninstall entry; MSIX for Microsoft Store distribution.
+
+### Code signing and Microsoft Store
+
+Unsigned Windows builds may trigger **SmartScreen** (“publisher not verified”) and can be blocked when **Smart App Control** is enabled. LyricGlass supports two free mitigations:
+
+- **GitHub releases**: optional [SignPath Foundation](https://about.signpath.io/product/open-source) code signing through CI when repository secrets are configured (see [`docs/SIGNING.md`](docs/SIGNING.md)).
+- **Microsoft Store**: build an MSIX with `npm run tauri:windows:build` after filling Partner Center identity fields in [`src-tauri/gen/windows/bundle.config.json`](src-tauri/gen/windows/bundle.config.json). The Store re-signs the package for distribution.
+
+The project’s [**code signing policy**](docs/SIGNING.md#code-signing-policy) is published in [`docs/SIGNING.md`](docs/SIGNING.md) for SignPath Foundation and users verifying release integrity.
 
 ## Build from source
 
@@ -123,13 +133,15 @@ npm ci
 npm test
 cd src-tauri; cargo test; cd ..
 npm run tauri dev      # development
-npm run tauri build    # release + NSIS bundle
+npm run tauri build           # release + NSIS bundle
+npm run tauri:windows:build   # MSIX for Microsoft Store (Windows only)
 ```
 
 Release outputs:
 
 - `src-tauri\target\release\lyricglass.exe`
 - `src-tauri\target\release\bundle\nsis\LyricGlass_*_x64-setup.exe`
+- `src-tauri\target\msix\` (`.msix` or `.msixbundle`)
 
 **E2E tests** (Playwright, Chromium):
 

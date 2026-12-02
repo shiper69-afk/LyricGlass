@@ -1,0 +1,114 @@
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  build_release:
+    runs-on: windows-latest
+    env:
+      SIGNPATH_SIGNING_ENABLED: ${{ secrets.SIGNPATH_API_TOKEN != '' && vars.SIGNPATH_ORGANIZATION_ID != '' && vars.SIGNPATH_PROJECT_SLUG != '' && vars.SIGNPATH_SIGNING_POLICY_SLUG != '' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Rust cache
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Install frontend deps
+        run: npm ci
+
+      - name: Frontend unit tests
+        run: npm test
+
+      - name: Rust unit tests
+        working-directory: src-tauri
+        run: cargo test
+
+      - name: Build Tauri app
+        run: npm run tauri build
+
+      - name: Build MSIX (Store layout)
+        run: npm run tauri:windows:build
+
+      - name: Stage release filenames
+        shell: pwsh
+        env:
+          VERSION: ${{ github.event.release.tag_name }}
+        run: |
+          $tag = $env:VERSION -replace '^v', ''
+          if (-not $tag) { throw "Release tag missing" }
+          New-Item -ItemType Directory -Force -Path release-staging | Out-Null
+          $portable = Join-Path release-staging "LyricGlass_${tag}_portable.exe"
+          Copy-Item (Resolve-Path "src-tauri/target/release/lyricglass.exe") -Destination $portable
+          $setup = Get-ChildItem -Path "src-tauri/target/release/bundle/nsis" -Filter "*setup.exe" |
+            Sort-Object Name -Descending |
+            Select-Object -First 1
+          if (-not $setup) { throw "NSIS setup.exe not found" }
+          $setupDest = Join-Path release-staging "LyricGlass_${tag}_x64-setup.exe"
+          Copy-Item $setup.FullName -Destination $setupDest
+          $msix = Get-ChildItem -Path "src-tauri/target/msix" -ErrorAction SilentlyContinue | Select-Object -First 1
+          if ($msix) {
+            Copy-Item $msix.FullName -Destination (Join-Path release-staging $msix.Name)
+          }
+          Write-Host "Staged:"
+          Get-ChildItem release-staging | ForEach-Object { Write-Host "  $($_.Name)" }
+
+      - name: Upload unsigned release binaries for SignPath
+        id: upload-unsigned-artifact
+        if: env.SIGNPATH_SIGNING_ENABLED == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: lyricglass-release-unsigned-${{ github.event.release.tag_name }}
+          if-no-files-found: error
+          path: |
+            release-staging/LyricGlass_*_portable.exe
+            release-staging/LyricGlass_*_x64-setup.exe
+
+      - name: Submit SignPath signing request
+        if: env.SIGNPATH_SIGNING_ENABLED == 'true'
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
+          github-artifact-id: ${{ steps.upload-unsigned-artifact.outputs.artifact-id }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: "7200"
+          output-artifact-directory: signed-release
+
+      - name: Merge signed EXEs into staging
+        if: env.SIGNPATH_SIGNING_ENABLED == 'true'
+        shell: pwsh
+        run: |
+          if (Test-Path signed-release) {
+            Get-ChildItem -Path signed-release -Recurse -Filter *.exe | ForEach-Object {
+              Copy-Item $_.FullName -Destination (Join-Path release-staging $_.Name) -Force
+              Write-Host "Replaced with signed: $($_.Name)"
+            }
+          }
+
+      - name: Upload release assets
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.release.tag_name }}
+          fail_on_unmatched_files: false
+          files: |
+            release-staging/*

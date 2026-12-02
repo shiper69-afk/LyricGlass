@@ -4,6 +4,19 @@ All notable user-facing changes to LyricGlass are documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and version lines align with squash-merged release pull requests where applicable.
 
+## [0.9.3] - 2026-12-02
+
+### Added
+
+- **Microsoft Store MSIX** packaging via `@choochmeque/tauri-windows-bundle`; Partner Center identity placeholders live in `src-tauri/gen/windows/bundle.config.json` with Store logos from the Glass Orb app icon.
+- **Release** workflow (`.github/workflows/release.yml`) attaching NSIS installer, versioned portable EXE, and MSIX to GitHub Releases.
+- Optional **SignPath Foundation** signing for installer and portable EXE when repository secrets/variables are configured; otherwise unsigned release artifacts are published as today.
+- [`docs/SIGNING.md`](docs/SIGNING.md) with Store submission, SignPath enrollment, and the project **code signing policy**.
+
+### Changed
+
+- Windows CI uploads an MSIX artifact alongside the NSIS installer and portable binary.
+
 ## [0.9.2] - 2026-11-22
 
 ### Added
