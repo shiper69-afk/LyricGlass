@@ -39,26 +39,23 @@ jobs:
       - name: Build Tauri app
         run: npm run tauri build
 
-      - name: Build MSIX (Store layout)
-        run: npm run tauri:windows:build
-
       - name: Smoke test release binary
         shell: pwsh
         run: |
-          $exe = Resolve-Path "src-tauri/target/release/lyricglass.exe"
+          $exe = Resolve-Path "src-tauri/target/release/lyricsglass.exe"
           Write-Host "Launching $exe for smoke test (diagnostics toggle)..."
-          $env:LYRICGLASS_SMOKE_DIAG = "1"
-          $env:LYRICGLASS_SMOKE_SINGLE_INSTANCE = "1"
+          $env:LYRICSGLASS_SMOKE_DIAG = "1"
+          $env:LYRICSGLASS_SMOKE_SINGLE_INSTANCE = "1"
           $proc = Start-Process -FilePath $exe -PassThru
           Start-Sleep -Seconds 22
           if ($proc.HasExited) {
-            throw "lyricglass.exe exited early with code $($proc.ExitCode)"
+            throw "lyricsglass.exe exited early with code $($proc.ExitCode)"
           }
-          $logDir = Join-Path $env:LOCALAPPDATA "LyricGlass\logs"
-          $log = Get-ChildItem $logDir -Filter "lyricglass-*.log" -ErrorAction SilentlyContinue |
+          $logDir = Join-Path $env:LOCALAPPDATA "LyricsGlass\logs"
+          $log = Get-ChildItem $logDir -Filter "lyricsglass-*.log" -ErrorAction SilentlyContinue |
             Sort-Object LastWriteTime -Descending |
             Select-Object -First 1
-          if (-not $log) { throw "No LyricGlass log file under $logDir" }
+          if (-not $log) { throw "No LyricsGlass log file under $logDir" }
           $text = Get-Content $log.FullName -Raw
           if ($text -notmatch "diag toggle \(smoke\):") {
             throw "Smoke diagnostics toggle not found in log $($log.FullName)"
@@ -91,8 +88,8 @@ jobs:
             Sort-Object Name -Descending |
             Select-Object -First 1
           if (-not $setup) { throw "NSIS setup.exe not found" }
-          $instDir = Join-Path $env:LOCALAPPDATA "LyricGlass"
-          $exe = Join-Path $instDir "lyricglass.exe"
+          $instDir = Join-Path $env:LOCALAPPDATA "LyricsGlass"
+          $exe = Join-Path $instDir "lyricsglass.exe"
           $uninst = Join-Path $instDir "uninstall.exe"
 
           if (Test-Path $uninst) {
@@ -112,7 +109,7 @@ jobs:
             throw "Uninstall exit code $($uninstallProc.ExitCode)"
           }
           Start-Sleep -Seconds 2
-          if (Test-Path $exe) { throw "lyricglass.exe still present after uninstall" }
+          if (Test-Path $exe) { throw "lyricsglass.exe still present after uninstall" }
 
           Write-Host "Reinstall; uninstall while app is running"
           $null = Start-Process -FilePath $setup.FullName -ArgumentList "/S" -PassThru -Wait
@@ -127,15 +124,18 @@ jobs:
             throw "Uninstall while running exit code $($uninstallRunning.ExitCode)"
           }
           Start-Sleep -Seconds 2
-          if (Test-Path $exe) { throw "lyricglass.exe remains after uninstall-with-app-running" }
+          if (Test-Path $exe) { throw "lyricsglass.exe remains after uninstall-with-app-running" }
           Write-Host "NSIS install/uninstall regression passed"
+
+      - name: Build MSIX (Store layout)
+        run: npm run tauri:windows:build
 
       - name: Upload Windows artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: lyricglass-windows-${{ github.sha }}
+          name: lyricsglass-windows-${{ github.sha }}
           if-no-files-found: error
           path: |
             src-tauri/target/release/bundle/nsis/*.exe
-            src-tauri/target/release/lyricglass.exe
+            src-tauri/target/release/lyricsglass.exe
             src-tauri/target/msix/*

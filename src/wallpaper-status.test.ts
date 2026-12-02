@@ -6,7 +6,7 @@ describe("wallpaper-status diagnostics", () => {
     const lines = formatWallpaperDiagnosticsLines({
       attached: false,
       attemptCount: 0,
-      logFilePath: "C:\\Users\\x\\AppData\\Local\\LyricGlass\\wallpaper.log",
+      logFilePath: "C:\\Users\\x\\AppData\\Local\\LyricsGlass\\wallpaper.log",
     });
     expect(lines.some((l) => l.includes("no wallpaper attempts"))).toBe(true);
   });
@@ -19,7 +19,7 @@ describe("wallpaper-status diagnostics", () => {
       lastOutcome: "failure",
       lastError: "spawn: Progman not found",
       lastDiagnostics: "trigger: hotkey\noutcome: failure",
-      logFilePath: "C:\\LyricGlass\\wallpaper.log",
+      logFilePath: "C:\\LyricsGlass\\wallpaper.log",
     });
     expect(lines.join("\n")).toContain("lastTrigger: hotkey");
     expect(lines.join("\n")).toContain("attachTrace:");

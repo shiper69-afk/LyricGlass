@@ -1,112 +1,35 @@
 # Code signing and distribution
 
-LyricGlass ships three Windows artifacts from GitHub Actions:
+LyricsGlass ships three Windows artifacts from GitHub Actions:
 
 | Artifact | Purpose |
 | --- | --- |
 | **MSIX** (`src-tauri/target/msix/`) | Microsoft Store submission (Partner Center re-signs) |
-| **NSIS installer** (`LyricGlass_*_x64-setup.exe`) | Direct download; SmartScreen-friendly when SignPath is configured |
-| **Portable** (`LyricGlass_<ver>_portable.exe`) | Same binary as `lyricglass.exe`, renamed for releases |
+| **NSIS installer** (`LyricsGlass_*_x64-setup.exe`) | Direct download (unsigned from CI/releases unless a signing provider is configured later) |
+| **Portable** (`LyricsGlass_<ver>_portable.exe`) | Same binary as `lyricsglass.exe`, renamed for releases |
 
-Settings, lyrics cache, and logs use `%LOCALAPPDATA%\LyricGlass\` (not the install folder), which keeps NSIS, portable, and MSIX layouts working the same way. The MSIX manifest declares **`internetClient`** and **`runFullTrust`** (added automatically by the MSIX bundler) for GSMTC, tray, always-on-top and wallpaper windows, WASAPI loopback, global shortcuts, and bundled fonts.
+Settings, lyrics cache, and logs use `%LOCALAPPDATA%\LyricsGlass\` (not the install folder), which keeps NSIS, portable, and MSIX layouts working the same way. The MSIX manifest declares **`internetClient`** and **`runFullTrust`** (added automatically by the MSIX bundler) for GSMTC, tray, always-on-top and wallpaper windows, WASAPI loopback, global shortcuts, and bundled fonts.
 
 ---
 
-## Code signing policy
+## Active signing path: Microsoft Store
 
-This policy satisfies [SignPath Foundation](https://signpath.org/terms.html) expectations for open-source projects.
+**As of 2026-12-02**, distribution that avoids SmartScreen / Smart App Control for end users is the **Microsoft Store**: upload the CI-built MSIX to Partner Center; Microsoft re-signs the package after certification.
 
-### Scope
+Partner Center identity is already set in [`src-tauri/gen/windows/bundle.config.json`](../src-tauri/gen/windows/bundle.config.json):
 
-Only official release binaries built by the **`Release`** workflow (`.github/workflows/release.yml`) from tagged releases on `https://github.com/shiper69-afk/LyricGlass` may be submitted for signing. Artifacts are:
-
-- `LyricGlass_<version>_x64-setup.exe` (NSIS)
-- `LyricGlass_<version>_portable.exe` (portable)
-
-MSIX packages for the Store are uploaded to Partner Center and signed by Microsoft, not via SignPath.
-
-### Source and build
-
-- Source is **GPL-3.0-or-later** ([`LICENSE`](../LICENSE)), publicly hosted on GitHub.
-- Release binaries are produced only on **GitHub-hosted `windows-latest` runners** from the release workflow; no manual or off-CI builds are signed.
-- Signing runs only after tests and the same `tauri build` path as CI; SignPath’s GitHub connector validates workflow provenance.
-
-### Roles
-
-| Role | Responsibility |
+| Field | Value |
 | --- | --- |
-| **Maintainers** | Merge PRs to `main`, create GitHub Releases from `main`, configure SignPath and Store identities, approve SignPath signing requests when required |
-| **Contributors** | Open PRs; unsigned artifacts from PR builds are expected |
-| **SignPath Foundation** | Issues the code-signing certificate used for GitHub release artifacts when the project is enrolled |
+| Package/Identity/Name (`identifier`) | `ShiperverseLabs.LyricsGlass` |
+| Package/Identity/Publisher (`publisher`) | `CN=926C0316-3275-4436-94B5-A49E242EAB69` |
+| Store display name (`displayName`) | **LyricsGlass** (reserved Store product name) |
+| Publisher display name | **Shiperverse Labs** |
 
-### What we sign
+The executable is `lyricsglass.exe` and matches the in-app product name **LyricsGlass**. MSIX `bundle.config.json` identity (`ShiperverseLabs.LyricsGlass`, publisher CN) is unchanged from Partner Center.
 
-We sign **LyricGlass** executables built from this repository only. Third-party libraries (Tauri, WebView2, Rust runtime, bundled OFL fonts) remain as shipped upstream; we do not sign bundled font files separately.
+**Upgrading from LyricGlass NSIS:** the new installer registers **LyricsGlass** as a separate product (install dir `%LOCALAPPDATA%\LyricsGlass\`, new uninstall entry). Remove the old **LyricGlass** listing or folder if you no longer need it; app settings migrate from `%LOCALAPPDATA%\LyricGlass\` on first launch.
 
-### Verification
-
-Download releases from [GitHub Releases](https://github.com/shiper69-afk/LyricGlass/releases). After SignPath is enabled, installer and portable EXEs carry an Authenticode signature from SignPath Foundation. Until secrets are configured, releases remain unsigned by design.
-
-### Security
-
-LyricGlass does not include malware, credential theft, or security-bypass tooling. It reads public metadata via GSMTC and fetches lyrics from documented network APIs.
-
----
-
-## SignPath Foundation (GitHub releases)
-
-### One-time enrollment
-
-1. Confirm the project meets SignPath Foundation terms (GPL-3.0-or-later, public repo, active maintenance, documented behavior, public CI builds).
-2. Apply at [SignPath Foundation](https://about.signpath.io/product/open-source) / [signpath.org](https://signpath.org).
-3. Create a SignPath **project** for LyricGlass and define artifact configuration(s) for:
-   - NSIS `*_setup.exe`
-   - Portable `*_portable.exe`  
-   (Or one ZIP artifact containing both if your policy allows.)
-4. Add the **Trusted Build System** for GitHub and install the SignPath GitHub App on this repository.
-5. Create a SignPath API token with **submitter** permission for the release signing policy.
-
-### GitHub repository configuration
-
-When enrollment is complete, add the following (unsigned builds succeed without them):
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `SIGNPATH_API_TOKEN` | Secret | API token from SignPath |
-| `SIGNPATH_ORGANIZATION_ID` | Variable | Organization UUID from SignPath |
-| `SIGNPATH_PROJECT_SLUG` | Variable | Project slug in SignPath |
-| `SIGNPATH_SIGNING_POLICY_SLUG` | Variable | Policy slug (e.g. `release-signing`) |
-| `SIGNPATH_ARTIFACT_CONFIGURATION_SLUG` | Variable | Optional (not wired in CI); configure a default in SignPath or extend `release.yml` |
-
-Publishing a GitHub Release runs `.github/workflows/release.yml`. If all four required values above are set, the workflow submits the unsigned installer and portable EXE to SignPath and attaches signed copies to the release. If any are missing, the job completes and uploads **unsigned** assets only.
-
-### Maintainer checklist after SignPath approval
-
-1. Set secrets/variables in the GitHub repo.
-2. Create a draft release tag (e.g. `v0.9.3`) from `main`.
-3. Wait for the **Release** workflow; approve the SignPath request if your policy requires manual approval.
-4. Publish the release and spot-check `Get-AuthenticodeSignature` on the installer.
-
----
-
-## Microsoft Store (MSIX)
-
-### One-time Partner Center setup
-
-1. Register an **individual developer account** in [Microsoft Partner Center](https://partner.microsoft.com/dashboard) (free).
-2. Reserve the app name **LyricGlass** and create a new app.
-3. Open **Product identity** and copy:
-   - **Package/Identity/Name**
-   - **Package/Identity/Publisher** (`CN=…`)
-4. Paste those values into [`src-tauri/gen/windows/bundle.config.json`](../src-tauri/gen/windows/bundle.config.json) (see also [`src-tauri/gen/windows/README.md`](../src-tauri/gen/windows/README.md)):
-   - `identifier` ← Package/Identity/Name (replaces dev default `ShiperverseLabs.LyricGlass` if Partner Center assigned a different name)
-   - `publisher` ← Package/Identity/Publisher (replaces dev placeholder `CN=11111111-1111-1111-1111-111111111111`)
-   - `publisherDisplayName` ← `Shiperverse Labs` (must match Partner Center display name)
-5. Ensure Store logo assets under `src-tauri/gen/windows/Assets/` match the Glass Orb icon (regenerate after icon changes):
-
-   ```powershell
-   npm run tauri:windows:build -- --regenerate-assets
-   ```
+Details: [`src-tauri/gen/windows/README.md`](../src-tauri/gen/windows/README.md).
 
 ### Build MSIX locally
 
@@ -126,29 +49,59 @@ Add-AppxPackage -Path .\src-tauri\target\msix\*.msix
 
 ### Store submission checklist
 
-1. Bump `version` in `package.json` / `tauri.conf.json` / `Cargo.toml` (MSIX version is **four parts** with the last segment `.0`, e.g. `0.9.3.0`).
-2. Run CI or local MSIX build; download the MSIX artifact from the **Release** workflow or use a local build.
-3. In Partner Center → **Packages**, upload the `.msix`/`.msixupload`.
+1. Bump `version` in `package.json` / `tauri.conf.json` / `Cargo.toml` when preparing a release (MSIX version is **four parts** with the last segment `.0`, e.g. `0.9.3.0`).
+2. Run CI or local MSIX build; download the MSIX from the **Windows build** artifact or a **Release** workflow run.
+3. In Partner Center → **Packages**, upload the `.msix` / `.msixbundle` for product **LyricsGlass**.
 4. In **Submission options**, justify **`runFullTrust`**: desktop tray app with GSMTC, system audio loopback, wallpaper layering, and global hotkeys; no broad file-system access declared.
-5. Complete **Store listing**, **privacy policy URL**, age ratings, and screenshots.
-   - Privacy policy: **<https://shiper69-afk.github.io/LyricGlass/privacy.html>** (after enabling GitHub Pages: repo **Settings → Pages → Build from `main` → `/docs`**). Source: [`PRIVACY.md`](../PRIVACY.md), [`docs/privacy.html`](privacy.html).
+5. Complete **Store listing** (product name **LyricsGlass**), **privacy policy URL**, age ratings, and screenshots.
+   - Privacy policy: **<https://shiper69-afk.github.io/LyricsGlass/privacy.html>** (enable GitHub Pages: repo **Settings → Pages → Build from `main` → `/docs`**). Source: [`PRIVACY.md`](../PRIVACY.md), [`docs/privacy.html`](privacy.html).
 6. Submit for certification; Microsoft re-signs the package for the Store.
 
 ---
 
-## SignPath OSS eligibility (LyricGlass)
+## SignPath Foundation (not active)
 
-| Requirement | Status |
-| --- | --- |
-| OSI-approved license (GPL-3.0-or-later) | Met ([`package.json`](../package.json), [`LICENSE`](../LICENSE)) |
-| No commercial dual-licensing | Met |
-| Public repository | Met |
-| Actively maintained | Met |
-| Already released | Met (GitHub Releases) |
-| Documented functionality | Met ([`README.md`](../README.md)) |
-| Verifiable public CI builds | Met (`.github/workflows/windows-build.yml`, `release.yml`) |
-| Code signing policy published | Met (this file + [`README.md`](../README.md)) |
-| MFA for signing team | **Maintainer action** at SignPath/GitHub enrollment |
-| Privacy policy URL for Store | **Met** ([`PRIVACY.md`](../PRIVACY.md), [`docs/privacy.html`](privacy.html)); enable GitHub Pages on `/docs` for the public URL |
+A SignPath Foundation open-source application was **rejected on 2026-12-02** (public visibility / project profile requirements). **SignPath is not the current signing route** for LyricsGlass releases.
 
-No gaps blocking application beyond maintainer account setup, MFA, and Store privacy policy URL.
+The optional **Release** workflow (`.github/workflows/release.yml`) still supports SignPath when repository secrets and variables are set. That gating is harmless and remains for a possible future reapplication; until then, GitHub releases ship **unsigned** installer and portable EXE binaries.
+
+### SignPath GitHub configuration (if re-enrolled later)
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `SIGNPATH_API_TOKEN` | Secret | API token from SignPath |
+| `SIGNPATH_ORGANIZATION_ID` | Variable | Organization UUID from SignPath |
+| `SIGNPATH_PROJECT_SLUG` | Variable | Project slug in SignPath |
+| `SIGNPATH_SIGNING_POLICY_SLUG` | Variable | Policy slug (e.g. `release-signing`) |
+
+If all four are set, publishing a GitHub Release can submit the unsigned installer and portable EXE to SignPath before attaching assets.
+
+---
+
+## Code signing policy
+
+This policy is published for transparency and for any future third-party signing program. **Store distribution does not use this policy** for the MSIX (Microsoft signs after submission).
+
+### Scope
+
+Only official release binaries built by the **`Release`** workflow from tagged releases on `https://github.com/shiper69-afk/LyricsGlass` would be eligible for non-Store signing when a provider is configured. Artifacts:
+
+- `LyricsGlass_<version>_x64-setup.exe` (NSIS)
+- `LyricsGlass_<version>_portable.exe` (portable)
+
+MSIX packages are signed by Microsoft via Partner Center, not via SignPath.
+
+### Source and build
+
+- Source is **GPL-3.0-or-later** ([`LICENSE`](../LICENSE)), publicly hosted on GitHub.
+- Release binaries are produced only on **GitHub-hosted `windows-latest` runners** from the release workflow.
+- MSIX packages use the same `tauri build` / `tauri:windows:build` path as CI.
+
+### Security
+
+LyricsGlass does not include malware, credential theft, or security-bypass tooling. It reads public metadata via GSMTC and fetches lyrics from documented network APIs.
+
+### Verification
+
+- **Store**: install from Microsoft Store after publication; package is signed by Microsoft.
+- **GitHub Releases**: download from [GitHub Releases](https://github.com/shiper69-afk/LyricsGlass/releases); binaries are unsigned unless SignPath (or another provider) is configured in the future.

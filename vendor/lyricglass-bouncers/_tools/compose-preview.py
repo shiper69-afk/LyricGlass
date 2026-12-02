@@ -8,7 +8,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = Path("/workspace/lyricglass-bouncers")
+ROOT = Path("/workspace/lyricsglass-bouncers")
 PREVIEW = ROOT / "preview"
 SVG_DIR = ROOT / "svg"
 RENDER = ["node", str(ROOT / "_tools" / "render-svg.js")]

@@ -542,7 +542,7 @@ els.colorsReset.addEventListener("click", () => {
 });
 
 els.btnOpenLogFolder.addEventListener("click", () => {
-  void invoke("open_lyricglass_log_folder");
+  void invoke("open_lyricsglass_log_folder");
 });
 
 els.btnCopyDiag.addEventListener("click", async () => {

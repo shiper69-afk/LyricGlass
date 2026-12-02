@@ -27,7 +27,7 @@ describe("buildDiagnosticsBlock wallpaper", () => {
       lastOutcome: "failure",
       lastError: "find_workerw failed",
       lastDiagnostics: "progman_hwnd=0x100\n",
-      logFilePath: "%LOCALAPPDATA%\\LyricGlass\\wallpaper.log",
+      logFilePath: "%LOCALAPPDATA%\\LyricsGlass\\wallpaper.log",
     };
     const block = buildDiagnosticsBlock(null, null, mockLyricsView(), null, wallpaper);
     expect(block).toContain("Wallpaper");

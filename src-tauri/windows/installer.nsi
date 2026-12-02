@@ -687,7 +687,7 @@ Section Install
     !insertmacro NSIS_HOOK_PREINSTALL
   !endif
 
-  ; LyricGlass: custom template — skip Tauri CheckIfAppIsRunning (Restart Manager false positives).
+  ; LyricsGlass: custom template — skip Tauri CheckIfAppIsRunning (Restart Manager false positives).
   ; See windows/nsis-hooks.nsh (NSIS_HOOK_PREINSTALL).
 
   ; Copy main executable
@@ -825,7 +825,7 @@ Section Uninstall
     !insertmacro NSIS_HOOK_PREUNINSTALL
   !endif
 
-  ; LyricGlass: skip CheckIfAppIsRunning — NSIS_HOOK_PREUNINSTALL handles lyricglass.exe.
+  ; LyricsGlass: skip CheckIfAppIsRunning — NSIS_HOOK_PREUNINSTALL handles lyricsglass.exe.
 
   ; Delete the app directory and its content from disk
   ; Copy main executable

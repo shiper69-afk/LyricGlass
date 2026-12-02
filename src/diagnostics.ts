@@ -10,7 +10,7 @@ import {
   type WallpaperStatus,
 } from "./wallpaper-status";
 
-const APP_VERSION = "0.9.2";
+const APP_VERSION = "0.10.0";
 
 export interface FullMediaState extends MediaState {
   sourceAppId: string;
@@ -44,7 +44,7 @@ export function buildDiagnosticsBlock(
       : "—";
 
   return [
-    `LyricGlass ${APP_VERSION}`,
+    `LyricsGlass ${APP_VERSION}`,
     `Time (local): ${new Date(now).toISOString()}`,
     "",
     "Track (GSMTC)",

@@ -1,6 +1,6 @@
-# LyricGlass bouncers
+# LyricsGlass bouncers
 
-Twelve original karaoke cursors for LyricGlass, a Windows lyrics overlay. They hop on top of the sung word in a floating dark or frosted-glass window, in the same family as the **Glass Orb** app icon: clean vector shapes, coral by default (`#FF3F4C`), a white specular sheen, and a soft dark overlay.
+Twelve original karaoke cursors for LyricsGlass, a Windows lyrics overlay. They hop on top of the sung word in a floating dark or frosted-glass window, in the same family as the **Glass Orb** app icon: clean vector shapes, coral by default (`#FF3F4C`), a white specular sheen, and a soft dark overlay.
 
 Each file is a 24×24 SVG, drawn to stay readable at 16 and 24 px over lyric text. There are no trademarked characters or logos, and no Spotify green or wordmark.
 
@@ -148,11 +148,11 @@ File: `svg/crescent.svg`
 - `preview/preview-sheet.png` — all twelve at 96, 24 and 16 px, over lyric words on dark glass and on light/frosted glass, a violet user-colour row, Glow Orb in six swatches, AIR / LAND / SQUASH poses, and a 16 px ×8 nearest-neighbour stress test
 - `preview/png/` — standalone 16, 24 and 96 px PNGs (coral, transparent)
 - `demo/index.html` — offline colour-picker and hop-along-lyrics demo (open the file in a browser)
-- `_tools/` — `svgs.js` sources, `build.js` rebuilds everything (needs the `@resvg/resvg-js` already installed under `/workspace/lyricglass-icons/_tools/node_modules`)
+- `_tools/` — `svgs.js` sources, `build.js` rebuilds everything (needs the `@resvg/resvg-js` already installed under `/workspace/lyricsglass-icons/_tools/node_modules`)
 
 Rebuild:
 
 ```bash
-node /workspace/lyricglass-bouncers/_tools/build.js
-python3 /workspace/lyricglass-bouncers/_tools/compose-preview.py
+node /workspace/lyricsglass-bouncers/_tools/build.js
+python3 /workspace/lyricsglass-bouncers/_tools/compose-preview.py
 ```

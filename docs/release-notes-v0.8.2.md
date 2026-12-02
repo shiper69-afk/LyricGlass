@@ -1,4 +1,4 @@
-## LyricGlass v0.8.2
+## LyricsGlass v0.8.2
 
 ### Highlights
 
@@ -9,7 +9,7 @@
 
 | Asset | When to use |
 | --- | --- |
-| **LyricGlass_0.8.2_portable.exe** | Run anywhere; no install (same as CI `lyricglass.exe`). |
-| **LyricGlass_0.8.2_x64-setup.exe** | NSIS installer to `%LOCALAPPDATA%\LyricGlass` with uninstaller. |
+| **LyricsGlass_0.8.2_portable.exe** | Run anywhere; no install (same as CI `lyricsglass.exe`). |
+| **LyricsGlass_0.8.2_x64-setup.exe** | NSIS installer to `%LOCALAPPDATA%\LyricsGlass` with uninstaller. |
 
-**Windows x64** and **WebView2 Runtime** are required. See [README](https://github.com/shiper69-afk/LyricGlass#readme) for setup details.
+**Windows x64** and **WebView2 Runtime** are required. See [README](https://github.com/shiper69-afk/LyricsGlass#readme) for setup details.

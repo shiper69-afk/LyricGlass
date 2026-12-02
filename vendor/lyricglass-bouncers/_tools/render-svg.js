@@ -1,7 +1,7 @@
 'use strict';
 
 const fs = require('fs');
-const { Resvg } = require('/workspace/lyricglass-icons/_tools/node_modules/@resvg/resvg-js');
+const { Resvg } = require('/workspace/lyricsglass-icons/_tools/node_modules/@resvg/resvg-js');
 
 const FONT_FILES = [
   '/usr/share/fonts/truetype/sand-box/google/Inter/Inter-VariableFont_opsz,wght.ttf',

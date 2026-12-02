@@ -700,10 +700,7 @@ impl LyricsCache {
 }
 
 fn cache_db_path() -> PathBuf {
-    let base = std::env::var_os("LOCALAPPDATA")
-        .map(PathBuf::from)
-        .unwrap_or_else(|| PathBuf::from("."));
-    base.join("LyricGlass").join("lyrics-cache.sqlite3")
+    crate::app_paths::app_data_dir().join("lyrics-cache.sqlite3")
 }
 
 #[cfg(test)]

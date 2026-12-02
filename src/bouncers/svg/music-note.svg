@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none"
      color="#FF3F4C" role="img" aria-label="Music Note">
-  <title>LyricGlass Music Note</title>
-  <desc>Karaoke bouncer for LyricGlass. Recolor by setting the CSS color property or, when inlined, --lg-bouncer on a parent (the host should also set color: var(--lg-bouncer)). Body uses currentColor; highlights are a white sheen and a dark overlay so any user colour still reads. When used as an image, the color="#FF3F4C" presentation attribute is the default.</desc>
+  <title>LyricsGlass Music Note</title>
+  <desc>Karaoke bouncer for LyricsGlass. Recolor by setting the CSS color property or, when inlined, --lg-bouncer on a parent (the host should also set color: var(--lg-bouncer)). Body uses currentColor; highlights are a white sheen and a dark overlay so any user colour still reads. When used as an image, the color="#FF3F4C" presentation attribute is the default.</desc>
   <g class="lg-bouncer lg-music-note">
 
     <circle class="lg-glow" cx="11.2" cy="13.2" r="9.0" fill="currentColor" opacity="0.12"/>

@@ -367,7 +367,7 @@ function buildPreviewSvg() {
 
   y = zoomLabelY + zoomH + 48;
   parts.push(`
-    <text x="${PAD}" y="${y}" font-family="Inter" font-size="12" fill="#6A9AAB">LyricGlass bouncers  ·  24×24 SVG  ·  currentColor  ·  /workspace/lyricglass-bouncers/</text>
+    <text x="${PAD}" y="${y}" font-family="Inter" font-size="12" fill="#6A9AAB">LyricsGlass bouncers  ·  24×24 SVG  ·  currentColor  ·  /workspace/lyricsglass-bouncers/</text>
   `);
 
   const H = y + 40;
@@ -453,9 +453,9 @@ function layoutLyricRow(parts, iconList, words, opts) {
 
 function writeReadme() {
   const lines = [];
-  lines.push('# LyricGlass bouncers');
+  lines.push('# LyricsGlass bouncers');
   lines.push('');
-  lines.push('Twelve original karaoke cursors for LyricGlass, a Windows lyrics overlay. They hop on top of the sung word in a floating dark or frosted-glass window, in the same family as the **Glass Orb** app icon: clean vector shapes, coral by default (`#FF3F4C`), a white specular sheen, and a soft dark overlay.');
+  lines.push('Twelve original karaoke cursors for LyricsGlass, a Windows lyrics overlay. They hop on top of the sung word in a floating dark or frosted-glass window, in the same family as the **Glass Orb** app icon: clean vector shapes, coral by default (`#FF3F4C`), a white specular sheen, and a soft dark overlay.');
   lines.push('');
   lines.push('Each file is a 24×24 SVG, drawn to stay readable at 16 and 24 px over lyric text. There are no trademarked characters or logos, and no Spotify green or wordmark.');
   lines.push('');
@@ -495,12 +495,12 @@ function writeReadme() {
   lines.push('- `preview/preview-sheet.png` — all twelve at 96, 24 and 16 px, over lyric words on dark glass and on light/frosted glass, a violet user-colour row, Glow Orb in six swatches, AIR / LAND / SQUASH poses, and a 16 px ×8 nearest-neighbour stress test');
   lines.push('- `preview/png/` — standalone 16, 24 and 96 px PNGs (coral, transparent)');
   lines.push('- `demo/index.html` — offline colour-picker and hop-along-lyrics demo (open the file in a browser)');
-  lines.push('- `_tools/` — `svgs.js` sources, `build.js` rebuilds everything (needs the `@resvg/resvg-js` already installed under `/workspace/lyricglass-icons/_tools/node_modules`)');
+  lines.push('- `_tools/` — `svgs.js` sources, `build.js` rebuilds everything (needs the `@resvg/resvg-js` already installed under `/workspace/lyricsglass-icons/_tools/node_modules`)');
   lines.push('');
   lines.push('Rebuild:');
   lines.push('');
   lines.push('```bash');
-  lines.push('node /workspace/lyricglass-bouncers/_tools/build.js');
+  lines.push('node /workspace/lyricsglass-bouncers/_tools/build.js');
   lines.push('```');
   lines.push('');
 
@@ -522,7 +522,7 @@ function writeDemo() {
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>LyricGlass bouncers</title>
+<title>LyricsGlass bouncers</title>
 <style>
   :root {
     --lg-bouncer: ${DEFAULT_COLOR};
