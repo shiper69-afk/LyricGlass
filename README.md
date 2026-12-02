@@ -110,12 +110,9 @@ Pick one: portable for quick trials; NSIS if you want a standard install path an
 
 ### Code signing and Microsoft Store
 
-Unsigned Windows builds may trigger **SmartScreen** (“publisher not verified”) and can be blocked when **Smart App Control** is enabled. LyricGlass supports two free mitigations:
+Unsigned direct downloads may trigger **SmartScreen** (“publisher not verified”) and can be blocked when **Smart App Control** is enabled. The active mitigation is the **Microsoft Store**: MSIX identity is configured in [`src-tauri/gen/windows/bundle.config.json`](src-tauri/gen/windows/bundle.config.json) for product **LyricsGlass** (`ShiperverseLabs.LyricsGlass`); Microsoft re-signs after certification. Build with `npm run tauri:windows:build` (also in CI).
 
-- **GitHub releases**: optional [SignPath Foundation](https://about.signpath.io/product/open-source) code signing through CI when repository secrets are configured (see [`docs/SIGNING.md`](docs/SIGNING.md)).
-- **Microsoft Store**: build an MSIX with `npm run tauri:windows:build` after filling Partner Center identity fields in [`src-tauri/gen/windows/bundle.config.json`](src-tauri/gen/windows/bundle.config.json). The Store re-signs the package for distribution.
-
-The project’s [**code signing policy**](docs/SIGNING.md#code-signing-policy) is published in [`docs/SIGNING.md`](docs/SIGNING.md) for SignPath Foundation and users verifying release integrity.
+Optional [SignPath Foundation](https://about.signpath.io/product/open-source) release signing is **not in use** (application rejected 2026-12-02); the Release workflow still gates SignPath on secrets for a possible future reapplication. See [`docs/SIGNING.md`](docs/SIGNING.md).
 
 ### Privacy
 

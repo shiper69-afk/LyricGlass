@@ -4,6 +4,13 @@ All notable user-facing changes to LyricGlass are documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and version lines align with squash-merged release pull requests where applicable.
 
+## [0.9.4] - 2026-12-02
+
+### Changed
+
+- **Microsoft Store identity** in `src-tauri/gen/windows/bundle.config.json`: `ShiperverseLabs.LyricsGlass`, publisher `CN=926C0316-3275-4436-94B5-A49E242EAB69`, Store display name **LyricsGlass** (reserved product name; in-app binary remains LyricGlass).
+- **Distribution docs**: Microsoft Store is the active signing path; SignPath Foundation enrollment is documented as inactive (rejected 2026-12-02); Release workflow SignPath gating unchanged.
+
 ## [0.9.3] - 2026-12-02
 
 ### Added
