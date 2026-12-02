@@ -39,9 +39,6 @@ jobs:
       - name: Build Tauri app
         run: npm run tauri build
 
-      - name: Build MSIX (Store layout)
-        run: npm run tauri:windows:build
-
       - name: Smoke test release binary
         shell: pwsh
         run: |
@@ -129,6 +126,9 @@ jobs:
           Start-Sleep -Seconds 2
           if (Test-Path $exe) { throw "lyricglass.exe remains after uninstall-with-app-running" }
           Write-Host "NSIS install/uninstall regression passed"
+
+      - name: Build MSIX (Store layout)
+        run: npm run tauri:windows:build
 
       - name: Upload Windows artifacts
         uses: actions/upload-artifact@v4
