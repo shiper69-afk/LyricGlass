@@ -1,0 +1,21 @@
+{
+  "identifier": "ShiperverseLabs.LyricGlass",
+  "publisher": "CN=11111111-1111-1111-1111-111111111111",
+  "publisherDisplayName": "Shiperverse Labs",
+  "capabilities": {
+    "general": ["internetClient"]
+  },
+  "extensions": {
+    "shareTarget": false,
+    "fileAssociations": [],
+    "protocolHandlers": []
+  },
+  "signing": {
+    "pfx": null,
+    "pfxPassword": null
+  },
+  "resourceIndex": {
+    "enabled": false,
+    "keepConfig": false
+  }
+}
