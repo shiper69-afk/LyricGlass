@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Release** workflow (`.github/workflows/release.yml`) attaching NSIS installer, versioned portable EXE, and MSIX to GitHub Releases.
 - Optional **SignPath Foundation** signing for installer and portable EXE when repository secrets/variables are configured; otherwise unsigned release artifacts are published as today.
 - [`docs/SIGNING.md`](docs/SIGNING.md) with Store submission, SignPath enrollment, and the project **code signing policy**.
+- **Privacy policy** ([`PRIVACY.md`](PRIVACY.md), [`docs/privacy.html`](docs/privacy.html)) for Microsoft Store and GitHub Pages.
 
 ### Changed
 

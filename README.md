@@ -117,6 +117,10 @@ Unsigned Windows builds may trigger **SmartScreen** (“publisher not verified�
 
 The project’s [**code signing policy**](docs/SIGNING.md#code-signing-policy) is published in [`docs/SIGNING.md`](docs/SIGNING.md) for SignPath Foundation and users verifying release integrity.
 
+### Privacy
+
+LyricGlass does not use analytics, accounts, or first-party telemetry. See [`PRIVACY.md`](PRIVACY.md). For Microsoft Store and other listings, use the public policy URL: **<https://shiper69-afk.github.io/LyricGlass/privacy.html>** (requires [GitHub Pages](https://pages.github.com/) from the `/docs` folder on `main`).
+
 ## Build from source
 
 **Prerequisites**

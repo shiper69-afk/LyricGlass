@@ -130,7 +130,8 @@ Add-AppxPackage -Path .\src-tauri\target\msix\*.msix
 2. Run CI or local MSIX build; download the MSIX artifact from the **Release** workflow or use a local build.
 3. In Partner Center → **Packages**, upload the `.msix`/`.msixupload`.
 4. In **Submission options**, justify **`runFullTrust`**: desktop tray app with GSMTC, system audio loopback, wallpaper layering, and global hotkeys; no broad file-system access declared.
-5. Complete **Store listing**, **privacy policy URL** (required for full-trust desktop apps), age ratings, and screenshots.
+5. Complete **Store listing**, **privacy policy URL**, age ratings, and screenshots.
+   - Privacy policy: **<https://shiper69-afk.github.io/LyricGlass/privacy.html>** (after enabling GitHub Pages: repo **Settings → Pages → Build from `main` → `/docs`**). Source: [`PRIVACY.md`](../PRIVACY.md), [`docs/privacy.html`](privacy.html).
 6. Submit for certification; Microsoft re-signs the package for the Store.
 
 ---
@@ -148,6 +149,6 @@ Add-AppxPackage -Path .\src-tauri\target\msix\*.msix
 | Verifiable public CI builds | Met (`.github/workflows/windows-build.yml`, `release.yml`) |
 | Code signing policy published | Met (this file + [`README.md`](../README.md)) |
 | MFA for signing team | **Maintainer action** at SignPath/GitHub enrollment |
-| Privacy policy URL for Store | **Maintainer action** before Store submission |
+| Privacy policy URL for Store | **Met** ([`PRIVACY.md`](../PRIVACY.md), [`docs/privacy.html`](privacy.html)); enable GitHub Pages on `/docs` for the public URL |
 
 No gaps blocking application beyond maintainer account setup, MFA, and Store privacy policy URL.
