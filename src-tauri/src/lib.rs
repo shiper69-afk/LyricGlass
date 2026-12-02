@@ -1,3 +1,4 @@
+mod app_paths;
 mod app_version;
 mod clock;
 mod visualizer;
@@ -664,7 +665,7 @@ fn get_desktop_wallpaper_url() -> Result<String, String> {
 }
 
 #[tauri::command]
-fn open_lyricglass_log_folder() -> Result<String, String> {
+fn open_lyricsglass_log_folder() -> Result<String, String> {
     let path = wallpaper_log::log_folder();
     std::fs::create_dir_all(&path).map_err(|e| e.to_string())?;
     let path_str = path.to_string_lossy().into_owned();
@@ -845,7 +846,7 @@ fn build_tray(app: &AppHandle) {
     if let Err(e) = TrayIconBuilder::with_id("main")
         .icon(icon)
         .menu(&menu)
-        .tooltip("LyricGlass")
+        .tooltip("LyricsGlass")
         .on_menu_event({
             let app_handle = app.clone();
             move |app, event| match event.id.as_ref() {
@@ -937,8 +938,10 @@ fn wallpaper_reattach_from_explorer(app: &AppHandle, trigger: &str) {
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     startup::install_panic_hook();
+    app_paths::migrate_app_data_from_legacy();
     startup::init_logging();
-    startup::step("LyricGlass run() begin");
+    app_paths::migrate_windows_launch_entries();
+    startup::step("LyricsGlass run() begin");
 
     let media_state: SharedMediaState = Arc::new(parking_lot::RwLock::new(MediaState::default()));
     let lyrics_service = create_service();
@@ -1000,7 +1003,7 @@ pub fn run() {
             set_wallpaper_mode,
             toggle_wallpaper_mode,
             get_wallpaper_status,
-            open_lyricglass_log_folder,
+            open_lyricsglass_log_folder,
             get_desktop_wallpaper_url,
             get_desktop_wallpaper_payload,
             get_wallpaper_surface_state,
@@ -1056,7 +1059,7 @@ pub fn run() {
                         }
                     }
                 }
-                if std::env::var("LYRICGLASS_SMOKE_DIAG").is_ok() {
+                if std::env::var("LYRICSGLASS_SMOKE_DIAG").is_ok() {
                     let app = app.handle().clone();
                     let flags = flags.clone();
                     std::thread::spawn(move || {
@@ -1069,7 +1072,7 @@ pub fn run() {
                     });
                 }
                 #[cfg(windows)]
-                if std::env::var("LYRICGLASS_SMOKE_SINGLE_INSTANCE").is_ok() {
+                if std::env::var("LYRICSGLASS_SMOKE_SINGLE_INSTANCE").is_ok() {
                     let app = app.handle().clone();
                     std::thread::spawn(move || {
                         std::thread::sleep(std::time::Duration::from_secs(4));

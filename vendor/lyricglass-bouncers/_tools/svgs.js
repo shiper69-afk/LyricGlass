@@ -18,8 +18,8 @@ function wrap({ id, name, body }) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none"
      color="${DEFAULT_COLOR}" role="img" aria-label="${name}">
-  <title>LyricGlass ${name}</title>
-  <desc>Karaoke bouncer for LyricGlass. Recolor by setting the CSS color property or, when inlined, --lg-bouncer on a parent (the host should also set color: var(--lg-bouncer)). Body uses currentColor; highlights are a white sheen and a dark overlay so any user colour still reads. When used as an image, the color="${DEFAULT_COLOR}" presentation attribute is the default.</desc>
+  <title>LyricsGlass ${name}</title>
+  <desc>Karaoke bouncer for LyricsGlass. Recolor by setting the CSS color property or, when inlined, --lg-bouncer on a parent (the host should also set color: var(--lg-bouncer)). Body uses currentColor; highlights are a white sheen and a dark overlay so any user colour still reads. When used as an image, the color="${DEFAULT_COLOR}" presentation attribute is the default.</desc>
   <g class="lg-bouncer lg-${id}">
 ${body}
   </g>

@@ -22,10 +22,7 @@ static LAST_ATTEMPT: LazyLock<Mutex<Option<WallpaperLastAttempt>>> =
 static ATTEMPT_COUNT: LazyLock<Mutex<u64>> = LazyLock::new(|| Mutex::new(0));
 
 pub fn log_folder() -> PathBuf {
-    std::env::var_os("LOCALAPPDATA")
-        .map(PathBuf::from)
-        .unwrap_or_else(|| PathBuf::from("."))
-        .join("LyricGlass")
+    crate::app_paths::app_data_dir()
 }
 
 pub fn log_file_path() -> PathBuf {

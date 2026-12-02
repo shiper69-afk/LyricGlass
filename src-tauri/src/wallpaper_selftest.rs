@@ -1,4 +1,4 @@
-//! `lyricglass.exe --wallpaper-selftest` — desktop attach probe without the full UI.
+//! `lyricsglass.exe --wallpaper-selftest` — desktop attach probe without the full UI.
 #![cfg(windows)]
 
 use crate::wallpaper;
@@ -27,14 +27,14 @@ pub fn run() -> i32 {
         DefWindowProcW(hwnd, msg, wparam, lparam)
     }
 
-    let class_name: Vec<u16> = OsStr::new("LyricGlassWallpaperSelfTest")
+    let class_name: Vec<u16> = OsStr::new("LyricsGlassWallpaperSelfTest")
         .encode_wide()
         .chain(std::iter::once(0))
         .collect();
 
     let hwnd = unsafe {
         let hinst = GetModuleHandleW(None).unwrap_or_default();
-        let title: Vec<u16> = OsStr::new("LyricGlass Wallpaper Selftest")
+        let title: Vec<u16> = OsStr::new("LyricsGlass Wallpaper Selftest")
             .encode_wide()
             .chain(std::iter::once(0))
             .collect();

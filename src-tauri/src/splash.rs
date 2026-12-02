@@ -3,9 +3,9 @@ use tauri::{AppHandle, Manager, WebviewUrl, WebviewWindowBuilder};
 use crate::startup;
 
 pub fn should_skip_splash() -> bool {
-    std::env::var("LYRICGLASS_SKIP_SPLASH").is_ok()
-        || std::env::var("LYRICGLASS_SMOKE_DIAG").is_ok()
-        || std::env::var("LYRICGLASS_SMOKE_SINGLE_INSTANCE").is_ok()
+    std::env::var("LYRICSGLASS_SKIP_SPLASH").is_ok()
+        || std::env::var("LYRICSGLASS_SMOKE_DIAG").is_ok()
+        || std::env::var("LYRICSGLASS_SMOKE_SINGLE_INSTANCE").is_ok()
         || std::env::var("CI").ok().as_deref() == Some("true")
 }
 
@@ -48,7 +48,7 @@ fn ensure_splash_window(app: &AppHandle) -> Result<(), String> {
         return Ok(());
     }
     WebviewWindowBuilder::new(app, "splash", WebviewUrl::App("splash.html".into()))
-        .title("LyricGlass")
+        .title("LyricsGlass")
         // 2:3 art (720×1080) plus stage padding so descenders are not clipped at 125–150% DPI.
         .inner_size(448.0, 736.0)
         .decorations(false)
@@ -65,7 +65,7 @@ fn ensure_splash_window(app: &AppHandle) -> Result<(), String> {
 
 pub fn initialize_startup_windows(app: &AppHandle) {
     if should_skip_splash() {
-        startup::step("splash: skipped (smoke, CI, or LYRICGLASS_SKIP_SPLASH)");
+        startup::step("splash: skipped (smoke, CI, or LYRICSGLASS_SKIP_SPLASH)");
         finish_startup_splash(app);
         return;
     }
@@ -104,9 +104,9 @@ mod tests {
     #[test]
     fn skip_splash_is_false_without_env() {
         let _guard = ENV_LOCK.lock().unwrap();
-        std::env::remove_var("LYRICGLASS_SKIP_SPLASH");
-        std::env::remove_var("LYRICGLASS_SMOKE_DIAG");
-        std::env::remove_var("LYRICGLASS_SMOKE_SINGLE_INSTANCE");
+        std::env::remove_var("LYRICSGLASS_SKIP_SPLASH");
+        std::env::remove_var("LYRICSGLASS_SMOKE_DIAG");
+        std::env::remove_var("LYRICSGLASS_SMOKE_SINGLE_INSTANCE");
         std::env::remove_var("CI");
         assert!(!should_skip_splash());
     }

@@ -1,10 +1,10 @@
-# LyricGlass Privacy Policy
+# LyricsGlass Privacy Policy
 
 **Publisher:** Shiperverse Labs  
 **Last updated:** December 2, 2026  
-**Web version (Microsoft Store URL):** <https://shiper69-afk.github.io/LyricGlass/privacy.html>
+**Web version (Microsoft Store URL):** <https://shiper69-afk.github.io/LyricsGlass/privacy.html>
 
-LyricGlass is a Windows desktop overlay that shows lyrics timed to music playback. This policy describes what data the app uses, where it is stored, and what leaves your device.
+LyricsGlass is a Windows desktop overlay that shows lyrics timed to music playback. This policy describes what data the app uses, where it is stored, and what leaves your device.
 
 ## Summary
 
@@ -15,27 +15,27 @@ LyricGlass is a Windows desktop overlay that shows lyrics timed to music playbac
 
 ## Data on your computer
 
-LyricGlass stores files only under **`%LOCALAPPDATA%\LyricGlass\`** on Windows:
+LyricsGlass stores files only under **`%LOCALAPPDATA%\LyricsGlass\`** on Windows:
 
 | Location | Contents |
 | --- | --- |
 | `lyrics-cache.sqlite3` | Cached lyric responses, app settings (e.g. lyrics source, UI preferences), and per-track sync offset values |
-| `logs\lyricglass-*.log` | Optional diagnostic log (startup, media sync, errors) on your machine |
+| `logs\lyricsglass-*.log` | Optional diagnostic log (startup, media sync, errors) on your machine |
 | `wallpaper.log` | Optional wallpaper-mode diagnostics |
 
-The NSIS installer may place `lyricglass.exe` under `%LOCALAPPDATA%\LyricGlass\`; portable and Store installs use other paths, but **app data still uses the folder above**.
+The NSIS installer may place `lyricsglass.exe` under `%LOCALAPPDATA%\LyricsGlass\`; portable and Store installs use other paths, but **app data still uses the folder above**.
 
 You can delete this folder to remove local data. The Windows uninstaller can remove app data if you select that option.
 
 ## Playback information (local only)
 
-LyricGlass reads the **now playing** title, artist, album, duration, and position from **Windows Global System Media Transport Controls (GSMTC)**—for example when Spotify desktop is playing. This happens **on your PC** through Windows APIs. LyricGlass does **not** call the Spotify API and does **not** access your Spotify account.
+LyricsGlass reads the **now playing** title, artist, album, duration, and position from **Windows Global System Media Transport Controls (GSMTC)**—for example when Spotify desktop is playing. This happens **on your PC** through Windows APIs. LyricsGlass does **not** call the Spotify API and does **not** access your Spotify account.
 
 The optional **visualizer** uses **WASAPI loopback** to analyze system audio locally. Audio is **not** recorded to disk and **not** sent over the network for the visualizer.
 
 ## Network requests (third-party lyrics)
 
-To show lyrics, LyricGlass may send **HTTP(S) requests** to public lyrics services. Requests are triggered when you play music and typically include **song title, artist name, album title, and/or duration** needed to find matching lyrics—not your name, email, or Windows username.
+To show lyrics, LyricsGlass may send **HTTP(S) requests** to public lyrics services. Requests are triggered when you play music and typically include **song title, artist name, album title, and/or duration** needed to find matching lyrics—not your name, email, or Windows username.
 
 | Service | Purpose | Endpoints (representative) |
 | --- | --- | --- |
@@ -45,7 +45,7 @@ To show lyrics, LyricGlass may send **HTTP(S) requests** to public lyrics servic
 
 Each request uses a static **User-Agent** identifying the app and its public source repository. Responses are cached locally in SQLite for a limited time to reduce repeat requests.
 
-These services are **independent third parties** with their own privacy practices. LyricGlass does not control their servers.
+These services are **independent third parties** with their own privacy practices. LyricsGlass does not control their servers.
 
 ## What we do not collect
 
@@ -57,7 +57,7 @@ Shiperverse Labs does **not**:
 
 ## Children
 
-LyricGlass is a general-purpose lyrics utility and is not directed at children under 13. We do not knowingly collect personal information from children.
+LyricsGlass is a general-purpose lyrics utility and is not directed at children under 13. We do not knowingly collect personal information from children.
 
 ## Changes
 
@@ -67,4 +67,4 @@ We may update this policy when app behavior changes. The current text lives in t
 
 For privacy questions or requests, open an issue on GitHub (no separate support email):
 
-**<https://github.com/shiper69-afk/LyricGlass/issues>**
+**<https://github.com/shiper69-afk/LyricsGlass/issues>**

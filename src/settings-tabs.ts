@@ -1,6 +1,6 @@
 export type SettingsTab = "general" | "bouncer" | "font" | "visualizer" | "about";
 
-const STORAGE_KEY = "lyricglass-settings-tab";
+const STORAGE_KEY = "lyricsglass-settings-tab";
 
 const VALID: SettingsTab[] = ["general", "bouncer", "font", "visualizer", "about"];
 

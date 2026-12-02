@@ -1810,6 +1810,6 @@
     <text x="272" y="2520" font-family="Inter" font-size="13" font-weight="400" fill="#8BB8C4">Nearest-neighbour ×8 of the true 16 px render, on dark and on light — how it will look over lyrics in the tray-adjacent size</text>
 <rect id="zoom-slot" x="72" y="2536" width="2456" height="404" rx="20" fill="#0A1A20"/>
 
-    <text x="72" y="2988" font-family="Inter" font-size="12" fill="#6A9AAB">LyricGlass bouncers  ·  24×24 SVG  ·  currentColor  ·  /workspace/lyricglass-bouncers/</text>
+    <text x="72" y="2988" font-family="Inter" font-size="12" fill="#6A9AAB">LyricsGlass bouncers  ·  24×24 SVG  ·  currentColor  ·  /workspace/lyricsglass-bouncers/</text>
   
 </svg>

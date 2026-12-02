@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none"
      color="#FF3F4C" role="img" aria-label="Comet">
-  <title>LyricGlass Comet</title>
-  <desc>Karaoke bouncer for LyricGlass. Recolor by setting the CSS color property or, when inlined, --lg-bouncer on a parent (the host should also set color: var(--lg-bouncer)). Body uses currentColor; highlights are a white sheen and a dark overlay so any user colour still reads. When used as an image, the color="#FF3F4C" presentation attribute is the default.</desc>
+  <title>LyricsGlass Comet</title>
+  <desc>Karaoke bouncer for LyricsGlass. Recolor by setting the CSS color property or, when inlined, --lg-bouncer on a parent (the host should also set color: var(--lg-bouncer)). Body uses currentColor; highlights are a white sheen and a dark overlay so any user colour still reads. When used as an image, the color="#FF3F4C" presentation attribute is the default.</desc>
   <g class="lg-bouncer lg-comet">
 
     <path class="lg-tail lg-tail-3" d="M11.6 10.8 L1.5 2.0 L6.8 7.6 L12.6 12.6 Z" fill="currentColor" opacity="0.34"/>

@@ -1,13 +1,13 @@
 [package]
-name = "lyricglass"
-version = "0.9.3"
-description = "LyricGlass — synced lyrics overlay for Spotify on Windows"
+name = "lyricsglass"
+version = "0.10.0"
+description = "LyricsGlass — synced lyrics overlay for Spotify on Windows"
 authors = ["Shiperverse Labs"]
 license = "GPL-3.0-or-later"
 edition = "2021"
 
 [lib]
-name = "lyricglass_lib"
+name = "lyricsglass_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]

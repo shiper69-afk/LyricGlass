@@ -1,3 +1,4 @@
+use crate::app_paths;
 use std::fs::{create_dir_all, OpenOptions};
 use std::io::Write;
 use std::path::PathBuf;
@@ -12,11 +13,7 @@ static WATCHDOG_ARMED: AtomicBool = AtomicBool::new(false);
 static LOG_PATH: OnceLock<Mutex<PathBuf>> = OnceLock::new();
 
 pub fn log_directory() -> PathBuf {
-    let base = std::env::var_os("LOCALAPPDATA")
-        .map(PathBuf::from)
-        .or_else(|| std::env::var_os("USERPROFILE").map(|p| PathBuf::from(p).join("AppData").join("Local")))
-        .unwrap_or_else(|| PathBuf::from("."));
-    base.join("LyricGlass").join("logs")
+    app_paths::app_data_dir().join("logs")
 }
 
 fn ensure_log_file() -> PathBuf {
@@ -26,7 +23,8 @@ fn ensure_log_file() -> PathBuf {
     let dir = log_directory();
     let _ = create_dir_all(&dir);
     let name = format!(
-        "lyricglass-{}.log",
+        "{}{}.log",
+        app_paths::LOG_FILE_PREFIX,
         time::OffsetDateTime::now_utc().unix_timestamp()
     );
     let path = dir.join(name);
@@ -170,8 +168,8 @@ pub fn install_panic_hook() {
         log_panic(&payload, &location, &backtrace);
         step(&format!("panic: {payload} @ {location}"));
         show_error_dialog(
-            "LyricGlass crashed",
-            &format!("LyricGlass encountered a fatal error.\n\n{payload}\n\nSee log for details."),
+            "LyricsGlass crashed",
+            &format!("LyricsGlass encountered a fatal error.\n\n{payload}\n\nSee log for details."),
         );
     }));
 }
@@ -179,7 +177,7 @@ pub fn install_panic_hook() {
 pub fn log_fatal_error(context: &str, err: impl std::fmt::Display) {
     step(&format!("fatal ({context}): {err}"));
     show_error_dialog(
-        "LyricGlass could not start",
+        "LyricsGlass could not start",
         &format!("{context}: {err}"),
     );
 }

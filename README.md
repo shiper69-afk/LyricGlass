@@ -1,6 +1,6 @@
-# LyricGlass
+# LyricsGlass
 
-LyricGlass is a Windows desktop app that shows synced song lyrics in a floating, semi-transparent glass overlay, timed to Spotify desktop playback. It is built with **Tauri 2**, a **Rust** backend (media sync, lyrics cache, optional audio capture), and a **TypeScript + Vite** front end (lyrics rendering, settings, canvas visualizer).
+LyricsGlass is a Windows desktop app that shows synced song lyrics in a floating, semi-transparent glass overlay, timed to Spotify desktop playback. It is built with **Tauri 2**, a **Rust** backend (media sync, lyrics cache, optional audio capture), and a **TypeScript + Vite** front end (lyrics rendering, settings, canvas visualizer).
 
 The overlay can run as a normal always-on-top window or attach behind desktop icons as **wallpaper mode**. Lyrics stay readable over busy backgrounds thanks to text shadow and a highlight scrim on the active line.
 
@@ -70,7 +70,7 @@ Settings open from the gear menu with four tabs:
 ### Startup and company
 
 - On cold start, a short **Shiperverse Labs** splash (animated WebP on `#161220`) plays once, then the lyrics overlay appears. Media sync and lyrics fetching start immediately in the background.
-- **Settings → About** shows Shiperverse Labs branding. LyricGlass is published by **Shiperverse Labs** (GPL-3.0-or-later; see `LICENSE`).
+- **Settings → About** shows Shiperverse Labs branding. LyricsGlass is published by **Shiperverse Labs** (GPL-3.0-or-later; see `LICENSE`).
 
 ### Tray, single instance, and updates
 
@@ -90,7 +90,7 @@ Global shortcuts use the Tauri global-shortcut plugin; if registration fails at 
 
 ## Install and run (Windows)
 
-LyricGlass targets **Windows 10/11** on **x64**.
+LyricsGlass targets **Windows 10/11** on **x64**.
 
 ### WebView2
 
@@ -102,8 +102,8 @@ CI produces two artifacts from each green Windows build:
 
 | File | Use |
 | --- | --- |
-| **`lyricglass.exe`** (portable) | Unzip or copy anywhere; run directly. No installer. |
-| **`LyricGlass_*_x64-setup.exe`** (NSIS) | Installs under `%LOCALAPPDATA%\LyricGlass` with Start Menu shortcut and uninstaller. |
+| **`lyricsglass.exe`** (portable) | Unzip or copy anywhere; run directly. No installer. |
+| **`LyricsGlass_*_x64-setup.exe`** (NSIS) | Installs under `%LOCALAPPDATA%\LyricsGlass` with Start Menu shortcut and uninstaller. |
 | **`.msix` / `.msixbundle`** | Microsoft Store package (unsigned in CI until Partner Center upload; see below). |
 
 Pick one: portable for quick trials; NSIS if you want a standard install path and uninstall entry; MSIX for Microsoft Store distribution.
@@ -116,7 +116,7 @@ Optional [SignPath Foundation](https://about.signpath.io/product/open-source) re
 
 ### Privacy
 
-LyricGlass does not use analytics, accounts, or first-party telemetry. See [`PRIVACY.md`](PRIVACY.md). For Microsoft Store and other listings, use the public policy URL: **<https://shiper69-afk.github.io/LyricGlass/privacy.html>** (requires [GitHub Pages](https://pages.github.com/) from the `/docs` folder on `main`).
+LyricsGlass does not use analytics, accounts, or first-party telemetry. See [`PRIVACY.md`](PRIVACY.md). For Microsoft Store and other listings, use the public policy URL: **<https://shiper69-afk.github.io/LyricsGlass/privacy.html>** (requires [GitHub Pages](https://pages.github.com/) from the `/docs` folder on `main`).
 
 ## Build from source
 
@@ -140,8 +140,8 @@ npm run tauri:windows:build   # MSIX for Microsoft Store (Windows only)
 
 Release outputs:
 
-- `src-tauri\target\release\lyricglass.exe`
-- `src-tauri\target\release\bundle\nsis\LyricGlass_*_x64-setup.exe`
+- `src-tauri\target\release\lyricsglass.exe`
+- `src-tauri\target\release\bundle\nsis\LyricsGlass_*_x64-setup.exe`
 - `src-tauri\target\msix\` (`.msix` or `.msixbundle`)
 
 **E2E tests** (Playwright, Chromium):
@@ -151,7 +151,7 @@ npm run test:e2e:install
 npm run test:e2e
 ```
 
-**CI** (GitHub Actions): on each push/PR, **Windows build** runs `npm ci`, Vitest, `cargo test`, `tauri build`, installer smoke tests, and uploads `lyricglass-windows-<commit-sha>`. **Frontend e2e** runs Playwright on Ubuntu.
+**CI** (GitHub Actions): on each push/PR, **Windows build** runs `npm ci`, Vitest, `cargo test`, `tauri build`, installer smoke tests, and uploads `lyricsglass-windows-<commit-sha>`. **Frontend e2e** runs Playwright on Ubuntu.
 
 ## Bundled font licenses
 
@@ -165,6 +165,6 @@ Hebrew subsets are included where Fontsource provides them; families without Heb
 
 ## License
 
-LyricGlass application source is licensed under **GNU GPL version 3 or any later version** ([`LICENSE`](LICENSE), SPDX `GPL-3.0-or-later`).
+LyricsGlass application source is licensed under **GNU GPL version 3 or any later version** ([`LICENSE`](LICENSE), SPDX `GPL-3.0-or-later`).
 
 Bundled lyrics fonts remain under the **SIL Open Font License 1.1**; see [`licenses/fonts/`](licenses/fonts/) for each family’s `OFL.txt`. Font files are aggregated with the app and are not covered by the GPL.

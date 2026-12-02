@@ -1,14 +1,26 @@
 # Changelog
 
-All notable user-facing changes to LyricGlass are documented here.
+All notable user-facing changes to LyricsGlass are documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and version lines align with squash-merged release pull requests where applicable.
+
+## [0.10.0] - 2026-12-02
+
+### Changed
+
+- **Product rename** from LyricGlass to **LyricsGlass** everywhere users and builds see it: app title, `lyricsglass.exe`, NSIS/portable/release asset names, npm/Cargo package names, Tauri `productName`, docs, and privacy policy. Microsoft Store MSIX identity (`ShiperverseLabs.LyricsGlass`, publisher CN) is unchanged.
+- **App data** now lives under `%LOCALAPPDATA%\LyricsGlass\`. On first launch, if the old `%LOCALAPPDATA%\LyricGlass\` folder exists and the new one does not, settings and cache are copied over (legacy folder kept). HKCU **Run** autostart entries and Start Menu shortcuts that still pointed at `lyricglass.exe` are updated to the new binary path.
+- **GitHub repository** URL paths updated to `shiper69-afk/LyricsGlass` (GitHub redirects the old repo name; enable GitHub Pages on the renamed repo so `https://shiper69-afk.github.io/LyricsGlass/privacy.html` stays live).
+
+### Notes
+
+- **NSIS upgrade**: installers keyed on product name **LyricsGlass** register a new uninstall entry and default install dir `%LOCALAPPDATA%\LyricsGlass\`. An existing **LyricGlass** NSIS install under `%LOCALAPPDATA%\LyricGlass\` is not removed automatically; uninstall the old listing or remove that folder if you no longer need it. App data migration still runs from the old data folder on first launch of the new build.
 
 ## [0.9.4] - 2026-12-02
 
 ### Changed
 
-- **Microsoft Store identity** in `src-tauri/gen/windows/bundle.config.json`: `ShiperverseLabs.LyricsGlass`, publisher `CN=926C0316-3275-4436-94B5-A49E242EAB69`, Store display name **LyricsGlass** (reserved product name; in-app binary remains LyricGlass).
+- **Microsoft Store identity** in `src-tauri/gen/windows/bundle.config.json`: `ShiperverseLabs.LyricsGlass`, publisher `CN=926C0316-3275-4436-94B5-A49E242EAB69`, Store display name **LyricsGlass** (reserved product name; in-app binary remains LyricsGlass).
 - **Distribution docs**: Microsoft Store is the active signing path; SignPath Foundation enrollment is documented as inactive (rejected 2026-12-02); Release workflow SignPath gating unchanged.
 
 ## [0.9.3] - 2026-12-02
@@ -29,7 +41,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
-- **Startup splash**: one-shot Shiperverse Labs animation (2.6 s) on a dark `#161220` window before the lyrics overlay appears; GSMTC and lyrics work start in the background without waiting for the splash. The splash WebView is created only for real launches (skipped when `CI=true`, smoke diagnostics, or `LYRICGLASS_SKIP_SPLASH`). The 720×1080 artwork is letterboxed with `object-fit: contain` so the wordmark is not clipped at high DPI.
+- **Startup splash**: one-shot Shiperverse Labs animation (2.6 s) on a dark `#161220` window before the lyrics overlay appears; GSMTC and lyrics work start in the background without waiting for the splash. The splash WebView is created only for real launches (skipped when `CI=true`, smoke diagnostics, or `LYRICSGLASS_SKIP_SPLASH`). The 720×1080 artwork is letterboxed with `object-fit: contain` so the wordmark is not clipped at high DPI.
 - **About** settings tab with Shiperverse Labs branding and copyright.
 
 ### Changed
@@ -38,7 +50,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [0.9.1] - 2026-11-19
 
-[#11](https://github.com/shiper69-afk/LyricGlass/pull/11)
+[#11](https://github.com/shiper69-afk/LyricsGlass/pull/11)
 
 ### Fixed
 
@@ -54,7 +66,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [0.9.0] - 2026-11-18
 
-[#11](https://github.com/shiper69-afk/LyricGlass/pull/11) (development tag; shipped to users as **0.9.1**)
+[#11](https://github.com/shiper69-afk/LyricsGlass/pull/11) (development tag; shipped to users as **0.9.1**)
 
 ### Added
 
@@ -69,7 +81,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [0.8.2] - 2026-11-16
 
-[#9](https://github.com/shiper69-afk/LyricGlass/pull/9)
+[#9](https://github.com/shiper69-afk/LyricsGlass/pull/9)
 
 ### Added
 
@@ -86,7 +98,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [0.8.1] - 2026-11-16
 
-[#8](https://github.com/shiper69-afk/LyricGlass/pull/8)
+[#8](https://github.com/shiper69-afk/LyricsGlass/pull/8)
 
 ### Added
 
@@ -98,7 +110,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [0.8.0] - 2026-11-16
 
-Same release train as [#8](https://github.com/shiper69-afk/LyricGlass/pull/8): visualizer feature branch and CI/portable builds labeled **v0.8.0** during development; user-facing **0.8.1** adjustments landed before merge to `main`.
+Same release train as [#8](https://github.com/shiper69-afk/LyricsGlass/pull/8): visualizer feature branch and CI/portable builds labeled **v0.8.0** during development; user-facing **0.8.1** adjustments landed before merge to `main`.
 
 ### Added
 
@@ -106,7 +118,7 @@ Same release train as [#8](https://github.com/shiper69-afk/LyricGlass/pull/8): v
 
 ## [0.7.2] - 2026-11-16
 
-[#7](https://github.com/shiper69-afk/LyricGlass/pull/7)
+[#7](https://github.com/shiper69-afk/LyricsGlass/pull/7)
 
 ### Added
 
@@ -121,7 +133,7 @@ Same release train as [#8](https://github.com/shiper69-afk/LyricGlass/pull/8): v
 
 ## [0.6.11] - 2026-11-15
 
-[#6](https://github.com/shiper69-afk/LyricGlass/pull/6)
+[#6](https://github.com/shiper69-afk/LyricsGlass/pull/6)
 
 ### Added
 
@@ -133,7 +145,7 @@ Same release train as [#8](https://github.com/shiper69-afk/LyricGlass/pull/8): v
 
 ## [0.6.7] - 2026-11-15
 
-Release tags between wallpaper work and v0.7.2 included media watcher (MTA), watchdog, deferred wallpaper startup, single-instance plugin, and CI smoke hardening (see intermediate `cursor/*` branches merged toward [#6](https://github.com/shiper69-afk/LyricGlass/pull/6) / [#7](https://github.com/shiper69-afk/LyricGlass/pull/7)).
+Release tags between wallpaper work and v0.7.2 included media watcher (MTA), watchdog, deferred wallpaper startup, single-instance plugin, and CI smoke hardening (see intermediate `cursor/*` branches merged toward [#6](https://github.com/shiper69-afk/LyricsGlass/pull/6) / [#7](https://github.com/shiper69-afk/LyricsGlass/pull/7)).
 
 ## [0.6.1] - 2026-11-15
 
@@ -143,7 +155,7 @@ Release tags between wallpaper work and v0.7.2 included media watcher (MTA), wat
 
 ## [0.5.1] - 2026-11-15
 
-[#5](https://github.com/shiper69-afk/LyricGlass/pull/5)
+[#5](https://github.com/shiper69-afk/LyricsGlass/pull/5)
 
 ### Added
 
@@ -152,11 +164,11 @@ Release tags between wallpaper work and v0.7.2 included media watcher (MTA), wat
 
 ## [0.5.0] - 2026-11-15
 
-Phase 3 feature set shipped with [#5](https://github.com/shiper69-afk/LyricGlass/pull/5).
+Phase 3 feature set shipped with [#5](https://github.com/shiper69-afk/LyricsGlass/pull/5).
 
 ## [0.4.3] - 2026-11-15
 
-[#4](https://github.com/shiper69-afk/LyricGlass/pull/4)
+[#4](https://github.com/shiper69-afk/LyricsGlass/pull/4)
 
 ### Added
 
@@ -165,11 +177,11 @@ Phase 3 feature set shipped with [#5](https://github.com/shiper69-afk/LyricGlass
 
 ## [0.4.0] - 2026-11-15
 
-Karaoke bouncer milestone on the path to [#4](https://github.com/shiper69-afk/LyricGlass/pull/4).
+Karaoke bouncer milestone on the path to [#4](https://github.com/shiper69-afk/LyricsGlass/pull/4).
 
 ## [0.3.2] - 2026-11-15
 
-[#3](https://github.com/shiper69-afk/LyricGlass/pull/3)
+[#3](https://github.com/shiper69-afk/LyricsGlass/pull/3)
 
 ### Added
 
@@ -181,7 +193,7 @@ Karaoke bouncer milestone on the path to [#4](https://github.com/shiper69-afk/Ly
 
 ## [0.2.4] - 2026-11-15
 
-[#2](https://github.com/shiper69-afk/LyricGlass/pull/2)
+[#2](https://github.com/shiper69-afk/LyricsGlass/pull/2)
 
 ### Added
 
@@ -189,25 +201,25 @@ Karaoke bouncer milestone on the path to [#4](https://github.com/shiper69-afk/Ly
 
 ## [0.2.3] - 2026-11-15
 
-Initial Phase 1 merge versioning for [#2](https://github.com/shiper69-afk/LyricGlass/pull/2).
+Initial Phase 1 merge versioning for [#2](https://github.com/shiper69-afk/LyricsGlass/pull/2).
 
 ## [0.1.1] - 2026-11-14
 
-[#1](https://github.com/shiper69-afk/LyricGlass/pull/1)
+[#1](https://github.com/shiper69-afk/LyricsGlass/pull/1)
 
 ### Added
 
 - Phase 0 spike: Tauri shell, GSMTC Spotify listener, transparent overlay, WorkerW wallpaper proof-of-concept, startup logging.
 
-[0.9.2]: https://github.com/shiper69-afk/LyricGlass/compare/1565ae3...HEAD
-[0.9.1]: https://github.com/shiper69-afk/LyricGlass/compare/4b10873...1565ae3
-[0.9.0]: https://github.com/shiper69-afk/LyricGlass/compare/5908ccd...4b10873
-[0.8.2]: https://github.com/shiper69-afk/LyricGlass/compare/bed7c26...5908ccd
-[0.8.1]: https://github.com/shiper69-afk/LyricGlass/compare/20ac75d...bed7c26
-[0.7.2]: https://github.com/shiper69-afk/LyricGlass/compare/cdb7b81...20ac75d
-[0.6.11]: https://github.com/shiper69-afk/LyricGlass/compare/597fdf8...cdb7b81
-[0.5.1]: https://github.com/shiper69-afk/LyricGlass/compare/8501723...597fdf8
-[0.4.3]: https://github.com/shiper69-afk/LyricGlass/compare/0abc986...8501723
-[0.3.2]: https://github.com/shiper69-afk/LyricGlass/compare/489554e...0abc986
-[0.2.4]: https://github.com/shiper69-afk/LyricGlass/compare/aa7a831...489554e
-[0.1.1]: https://github.com/shiper69-afk/LyricGlass/releases/tag/v0.1.1
+[0.9.2]: https://github.com/shiper69-afk/LyricsGlass/compare/1565ae3...HEAD
+[0.9.1]: https://github.com/shiper69-afk/LyricsGlass/compare/4b10873...1565ae3
+[0.9.0]: https://github.com/shiper69-afk/LyricsGlass/compare/5908ccd...4b10873
+[0.8.2]: https://github.com/shiper69-afk/LyricsGlass/compare/bed7c26...5908ccd
+[0.8.1]: https://github.com/shiper69-afk/LyricsGlass/compare/20ac75d...bed7c26
+[0.7.2]: https://github.com/shiper69-afk/LyricsGlass/compare/cdb7b81...20ac75d
+[0.6.11]: https://github.com/shiper69-afk/LyricsGlass/compare/597fdf8...cdb7b81
+[0.5.1]: https://github.com/shiper69-afk/LyricsGlass/compare/8501723...597fdf8
+[0.4.3]: https://github.com/shiper69-afk/LyricsGlass/compare/0abc986...8501723
+[0.3.2]: https://github.com/shiper69-afk/LyricsGlass/compare/489554e...0abc986
+[0.2.4]: https://github.com/shiper69-afk/LyricsGlass/compare/aa7a831...489554e
+[0.1.1]: https://github.com/shiper69-afk/LyricsGlass/releases/tag/v0.1.1

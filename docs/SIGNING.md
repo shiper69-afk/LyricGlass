@@ -1,14 +1,14 @@
 # Code signing and distribution
 
-LyricGlass ships three Windows artifacts from GitHub Actions:
+LyricsGlass ships three Windows artifacts from GitHub Actions:
 
 | Artifact | Purpose |
 | --- | --- |
 | **MSIX** (`src-tauri/target/msix/`) | Microsoft Store submission (Partner Center re-signs) |
-| **NSIS installer** (`LyricGlass_*_x64-setup.exe`) | Direct download (unsigned from CI/releases unless a signing provider is configured later) |
-| **Portable** (`LyricGlass_<ver>_portable.exe`) | Same binary as `lyricglass.exe`, renamed for releases |
+| **NSIS installer** (`LyricsGlass_*_x64-setup.exe`) | Direct download (unsigned from CI/releases unless a signing provider is configured later) |
+| **Portable** (`LyricsGlass_<ver>_portable.exe`) | Same binary as `lyricsglass.exe`, renamed for releases |
 
-Settings, lyrics cache, and logs use `%LOCALAPPDATA%\LyricGlass\` (not the install folder), which keeps NSIS, portable, and MSIX layouts working the same way. The MSIX manifest declares **`internetClient`** and **`runFullTrust`** (added automatically by the MSIX bundler) for GSMTC, tray, always-on-top and wallpaper windows, WASAPI loopback, global shortcuts, and bundled fonts.
+Settings, lyrics cache, and logs use `%LOCALAPPDATA%\LyricsGlass\` (not the install folder), which keeps NSIS, portable, and MSIX layouts working the same way. The MSIX manifest declares **`internetClient`** and **`runFullTrust`** (added automatically by the MSIX bundler) for GSMTC, tray, always-on-top and wallpaper windows, WASAPI loopback, global shortcuts, and bundled fonts.
 
 ---
 
@@ -25,7 +25,9 @@ Partner Center identity is already set in [`src-tauri/gen/windows/bundle.config.
 | Store display name (`displayName`) | **LyricsGlass** (reserved Store product name) |
 | Publisher display name | **Shiperverse Labs** |
 
-The executable remains `lyricglass.exe` and the in-app product name stays **LyricGlass**; only MSIX / Store customer-facing metadata uses **LyricsGlass**.
+The executable is `lyricsglass.exe` and matches the in-app product name **LyricsGlass**. MSIX `bundle.config.json` identity (`ShiperverseLabs.LyricsGlass`, publisher CN) is unchanged from Partner Center.
+
+**Upgrading from LyricGlass NSIS:** the new installer registers **LyricsGlass** as a separate product (install dir `%LOCALAPPDATA%\LyricsGlass\`, new uninstall entry). Remove the old **LyricGlass** listing or folder if you no longer need it; app settings migrate from `%LOCALAPPDATA%\LyricGlass\` on first launch.
 
 Details: [`src-tauri/gen/windows/README.md`](../src-tauri/gen/windows/README.md).
 
@@ -52,14 +54,14 @@ Add-AppxPackage -Path .\src-tauri\target\msix\*.msix
 3. In Partner Center → **Packages**, upload the `.msix` / `.msixbundle` for product **LyricsGlass**.
 4. In **Submission options**, justify **`runFullTrust`**: desktop tray app with GSMTC, system audio loopback, wallpaper layering, and global hotkeys; no broad file-system access declared.
 5. Complete **Store listing** (product name **LyricsGlass**), **privacy policy URL**, age ratings, and screenshots.
-   - Privacy policy: **<https://shiper69-afk.github.io/LyricGlass/privacy.html>** (enable GitHub Pages: repo **Settings → Pages → Build from `main` → `/docs`**). Source: [`PRIVACY.md`](../PRIVACY.md), [`docs/privacy.html`](privacy.html).
+   - Privacy policy: **<https://shiper69-afk.github.io/LyricsGlass/privacy.html>** (enable GitHub Pages: repo **Settings → Pages → Build from `main` → `/docs`**). Source: [`PRIVACY.md`](../PRIVACY.md), [`docs/privacy.html`](privacy.html).
 6. Submit for certification; Microsoft re-signs the package for the Store.
 
 ---
 
 ## SignPath Foundation (not active)
 
-A SignPath Foundation open-source application was **rejected on 2026-12-02** (public visibility / project profile requirements). **SignPath is not the current signing route** for LyricGlass releases.
+A SignPath Foundation open-source application was **rejected on 2026-12-02** (public visibility / project profile requirements). **SignPath is not the current signing route** for LyricsGlass releases.
 
 The optional **Release** workflow (`.github/workflows/release.yml`) still supports SignPath when repository secrets and variables are set. That gating is harmless and remains for a possible future reapplication; until then, GitHub releases ship **unsigned** installer and portable EXE binaries.
 
@@ -82,10 +84,10 @@ This policy is published for transparency and for any future third-party signing
 
 ### Scope
 
-Only official release binaries built by the **`Release`** workflow from tagged releases on `https://github.com/shiper69-afk/LyricGlass` would be eligible for non-Store signing when a provider is configured. Artifacts:
+Only official release binaries built by the **`Release`** workflow from tagged releases on `https://github.com/shiper69-afk/LyricsGlass` would be eligible for non-Store signing when a provider is configured. Artifacts:
 
-- `LyricGlass_<version>_x64-setup.exe` (NSIS)
-- `LyricGlass_<version>_portable.exe` (portable)
+- `LyricsGlass_<version>_x64-setup.exe` (NSIS)
+- `LyricsGlass_<version>_portable.exe` (portable)
 
 MSIX packages are signed by Microsoft via Partner Center, not via SignPath.
 
@@ -97,9 +99,9 @@ MSIX packages are signed by Microsoft via Partner Center, not via SignPath.
 
 ### Security
 
-LyricGlass does not include malware, credential theft, or security-bypass tooling. It reads public metadata via GSMTC and fetches lyrics from documented network APIs.
+LyricsGlass does not include malware, credential theft, or security-bypass tooling. It reads public metadata via GSMTC and fetches lyrics from documented network APIs.
 
 ### Verification
 
 - **Store**: install from Microsoft Store after publication; package is signed by Microsoft.
-- **GitHub Releases**: download from [GitHub Releases](https://github.com/shiper69-afk/LyricGlass/releases); binaries are unsigned unless SignPath (or another provider) is configured in the future.
+- **GitHub Releases**: download from [GitHub Releases](https://github.com/shiper69-afk/LyricsGlass/releases); binaries are unsigned unless SignPath (or another provider) is configured in the future.
