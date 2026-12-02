@@ -1,6 +1,6 @@
 {
-  "identifier": "REPLACE_WITH_PARTNER_CENTER_PACKAGE_IDENTITY_NAME",
-  "publisher": "CN=REPLACE_WITH_PARTNER_CENTER_PUBLISHER_CN",
+  "identifier": "ShiperverseLabs.LyricGlass",
+  "publisher": "CN=11111111-1111-1111-1111-111111111111",
   "publisherDisplayName": "Shiperverse Labs",
   "capabilities": {
     "general": ["internetClient"]

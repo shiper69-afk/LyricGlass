@@ -99,8 +99,8 @@ Publishing a GitHub Release runs `.github/workflows/release.yml`. If all four re
    - **Package/Identity/Name**
    - **Package/Identity/Publisher** (`CN=…`)
 4. Paste those values into [`src-tauri/gen/windows/bundle.config.json`](../src-tauri/gen/windows/bundle.config.json) (see also [`src-tauri/gen/windows/README.md`](../src-tauri/gen/windows/README.md)):
-   - `identifier` ← Package/Identity/Name
-   - `publisher` ← Package/Identity/Publisher
+   - `identifier` ← Package/Identity/Name (replaces dev default `ShiperverseLabs.LyricGlass` if Partner Center assigned a different name)
+   - `publisher` ← Package/Identity/Publisher (replaces dev placeholder `CN=11111111-1111-1111-1111-111111111111`)
    - `publisherDisplayName` ← `Shiperverse Labs` (must match Partner Center display name)
 5. Ensure Store logo assets under `src-tauri/gen/windows/Assets/` match the Glass Orb icon (regenerate after icon changes):
 
